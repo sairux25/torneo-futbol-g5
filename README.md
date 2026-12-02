@@ -5,11 +5,11 @@ Proyecto base para la actividad de API desplegada de Programación Web. Trae res
 ## Qué trae
 
 - Django 6.1.2 con Django REST Framework, django-filter y drf-spectacular ya instalados y registrados.
-- `config/settings.py` preparado para correr igual en tu Codespace y en Render: lee la clave secreta, el modo de depuración y la base de datos de variables de entorno.
+- `backend/config/settings.py` preparado para correr igual en tu Codespace y en Render: lee la clave secreta, el modo de depuración y la base de datos de variables de entorno.
 - Swagger listo en `/api/docs/` y el esquema OpenAPI en `/api/schema/`.
 - Configuración de GitHub Codespaces (`.devcontainer/`), para trabajar desde el navegador.
-- Archivos de despliegue para Render: `build.sh`, `render.yaml` y `.python-version`.
-- `herramientas/verificar.py`, que revisa tu API desplegada contra el contrato de la actividad.
+- Archivos de despliegue para Render: `render.yaml` en la raíz, y `backend/build.sh` y `backend/.python-version`.
+- `backend/herramientas/verificar.py`, que revisa tu API desplegada contra el contrato de la actividad.
 - Las carpetas `evidencias/` y `colecciones/`, vacías, para tus entregables.
 
 Lo que no trae: tu app, tus modelos, serializadores, vistas ni rutas.
@@ -27,6 +27,7 @@ Lo que no trae: tu app, tus modelos, serializadores, vistas ni rutas.
 3. En la terminal:
 
 ```bash
+cd backend
 python manage.py runserver
 ```
 
@@ -37,11 +38,12 @@ Cuando termines de trabajar, detén el Codespace en github.com/codespaces. La cu
 ## 3. Construye tu API
 
 ```bash
+cd backend
 python manage.py startapp nombre_de_tu_app
 ```
 
-- Agrega la app en `INSTALLED_APPS` de `config/settings.py`.
-- Crea `nombre_de_tu_app/urls.py` con tu router e inclúyelo en `config/urls.py` con `path("api/", include("nombre_de_tu_app.urls"))`.
+- Agrega la app en `INSTALLED_APPS` de `backend/config/settings.py`.
+- Crea `backend/nombre_de_tu_app/urls.py` con tu router e inclúyelo en `backend/config/urls.py` con `path("api/", include("nombre_de_tu_app.urls"))`.
 - Completa el diccionario `REST_FRAMEWORK` de `settings.py` con lo que pide el contrato, por ejemplo la paginación.
 - Cambia `TITLE` en `SPECTACULAR_SETTINGS` por el nombre de tu proyecto.
 
@@ -60,6 +62,7 @@ Cada `git push` a `main` vuelve a desplegar.
 
 | Campo | Valor |
 |---|---|
+| Root Directory | `backend` |
 | Build Command | `bash build.sh` |
 | Start Command | `python -m gunicorn config.wsgi:application` |
 | `DATABASE_URL` | la *Internal Database URL* de tu base |
@@ -71,7 +74,7 @@ Cada `git push` a `main` vuelve a desplegar.
 Desde tu Codespace:
 
 ```bash
-python herramientas/verificar.py https://tu-api.onrender.com --repo .
+python backend/herramientas/verificar.py https://tu-api.onrender.com --repo .
 ```
 
 El script lee el esquema de tu propia API, revisa el contrato mínimo y la carpeta de evidencias, y te dice qué falta. Córrelo cuantas veces quieras.
