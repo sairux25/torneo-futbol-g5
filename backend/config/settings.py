@@ -8,8 +8,14 @@ import os
 from pathlib import Path
 
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# En local, las variables se leen de backend/.env si existe.
+# En Render no hay .env: las variables vienen del panel.
+load_dotenv(BASE_DIR / ".env")
 
 # ----------------------------------------------------------------------
 # Entorno
@@ -17,10 +23,18 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 EN_RENDER = "RENDER" in os.environ          # Render define esta variable
 EN_CODESPACES = "CODESPACES" in os.environ  # GitHub Codespaces también
 
-SECRET_KEY = os.environ.get(
-    "SECRET_KEY",
-    "solo-para-desarrollo-cambiala-en-render",
-)
+# En Render la llave es obligatoria; el valor por defecto solo sirve en local.
+SECRET_KEY = os.environ.get("SECRET_KEY")
+if not SECRET_KEY:
+    if EN_RENDER:
+        raise ImproperlyConfigured("Falta la variable SECRET_KEY.")
+    SECRET_KEY = "solo-para-desarrollo-local"
+
+# ID del proyecto de Firebase: la API lo usa para verificar los tokens de Google.
+FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID", "")
+if EN_RENDER and not FIREBASE_PROJECT_ID:
+    raise ImproperlyConfigured("Falta la variable FIREBASE_PROJECT_ID.")
+
 DEBUG = os.environ.get("DEBUG", "False" if EN_RENDER else "True") == "True"
 
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
@@ -45,6 +59,20 @@ if codespace and dominio_cs:
 if EN_RENDER or EN_CODESPACES:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+# En Render todo va por HTTPS: las cookies solo viajan cifradas.
+if EN_RENDER:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+# CORS: solo los orígenes de la variable (separados por comas) pueden llamar
+# a la API desde el navegador. En local: http://localhost:5173.
+CORS_ALLOWED_ORIGINS = [
+    origen.strip()
+    for origen in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",")
+    if origen.strip()
+]
+CORS_ALLOW_CREDENTIALS = False
+
 # ----------------------------------------------------------------------
 # Aplicaciones
 # ----------------------------------------------------------------------
@@ -59,10 +87,14 @@ INSTALLED_APPS = [
     "rest_framework",
     "django_filters",
     "drf_spectacular",
-    # Tus apps: agrégalas aquí
+    "corsheaders",
+    # Apps del proyecto
+    "torneo",
+    "usuarios",
 ]
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",  # de primero, antes de responder
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -135,14 +167,20 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # ----------------------------------------------------------------------
 # Django REST Framework
-# Completa este diccionario con lo que pide el contrato (paginación,
-# filtros por defecto...). El esquema ya está configurado para Swagger.
+# Paginación de 10 en 10 y filtros, búsqueda y orden en todas las listas.
 # ----------------------------------------------------------------------
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 10,
+    "DEFAULT_FILTER_BACKENDS": [
+        "django_filters.rest_framework.DjangoFilterBackend",
+        "rest_framework.filters.SearchFilter",
+        "rest_framework.filters.OrderingFilter",
+    ],
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "API del grupo",  # cámbialo por el nombre de tu proyecto
+    "TITLE": "Torneo de fútbol · Grupo 5",
     "VERSION": "1.0.0",
 }
