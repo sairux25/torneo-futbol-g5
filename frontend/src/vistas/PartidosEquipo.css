@@ -1,0 +1,73 @@
+.partidos-volver {
+  display: inline-block;
+  margin-bottom: var(--esp-4);
+}
+
+.partidos-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.partido__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+}
+
+.partido__cabecera .etiqueta {
+  margin-bottom: 0;
+}
+
+.partido__equipos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-3);
+  margin: var(--esp-2) 0 var(--esp-1);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.partido__vs {
+  font-size: 14px;
+  color: var(--tinta-suave);
+}
+
+.partido__marcador {
+  font-weight: 800;
+  padding: 0 var(--esp-2);
+}
+
+.partido__estadio,
+.partido__aviso {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+.partido__aviso {
+  margin-top: var(--esp-2);
+  font-size: 14px;
+}
+
+/* Formulario de resultado en la misma fila */
+.resultado {
+  margin-top: var(--esp-3);
+}
+
+.resultado__campos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--esp-3);
+}
+
+.resultado__campo input {
+  width: 96px;
+}
+
+.resultado .mensaje-error p {
+  margin: var(--esp-1) 0 0;
+}
