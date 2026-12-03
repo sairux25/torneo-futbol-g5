@@ -15,6 +15,9 @@ from rest_framework.exceptions import AuthenticationFailed
 
 MENSAJE_ERROR = "Token inválido o vencido."
 
+# Se crea una sola vez para reutilizar la conexión con Google en cada verificación.
+_peticion_google = google.auth.transport.requests.Request()
+
 
 class TokenGoogleAuthentication(BaseAuthentication):
     def authenticate(self, request):
@@ -36,7 +39,7 @@ class TokenGoogleAuthentication(BaseAuthentication):
             # Comprueba firma, expiración y audiencia (el ID del proyecto).
             datos = id_token.verify_firebase_token(
                 token,
-                google.auth.transport.requests.Request(),
+                _peticion_google,
                 audience=settings.FIREBASE_PROJECT_ID,
                 clock_skew_in_seconds=10,
             )
