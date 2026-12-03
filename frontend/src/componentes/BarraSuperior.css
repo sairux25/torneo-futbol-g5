@@ -1,0 +1,35 @@
+.barra-superior {
+  background: var(--cesped);
+  color: var(--superficie);
+}
+
+.barra-superior__contenido {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--esp-3) var(--esp-4);
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+  flex-wrap: wrap;
+}
+
+.barra-superior__marca {
+  color: var(--superficie);
+  font-weight: 800;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.barra-superior__nav a {
+  color: var(--superficie);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.barra-superior__nav a:hover {
+  text-decoration: underline;
+}
+
+.barra-superior__sesion {
+  margin-left: auto;
+}

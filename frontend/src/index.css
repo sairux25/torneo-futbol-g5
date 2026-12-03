@@ -1,0 +1,226 @@
+/* Variables de diseño "pizarra táctica" (ver AGENTS.md). Usar siempre estas, nunca valores sueltos. */
+:root {
+  --cesped: #3f8a4a;
+  --cesped-oscuro: #2f6e38;
+  --tinta: #1d2b22;
+  --tinta-suave: #5f7064;
+  --fondo: #fbfcf8;
+  --superficie: #ffffff;
+  --linea: #e3e8df;
+  --error: #b91c1c;
+
+  /* Posiciones (fondo / texto) */
+  --portero-fondo: #fde9c8;
+  --portero-texto: #7a4b00;
+  --defensa-fondo: #dbe8fb;
+  --defensa-texto: #1d4275;
+  --medio-fondo: #e2f2e2;
+  --medio-texto: #21592b;
+  --delantero-fondo: #fbdedb;
+  --delantero-texto: #8a231a;
+
+  /* Espaciado */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 40px;
+
+  --radio: 8px;
+
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--fondo);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 var(--esp-4);
+}
+
+a {
+  color: var(--cesped-oscuro);
+}
+
+/* Foco visible con el teclado */
+:focus-visible {
+  outline: 3px solid var(--cesped);
+  outline-offset: 2px;
+}
+
+.contenedor {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--esp-5) var(--esp-4);
+}
+
+/* Botones */
+button,
+.boton {
+  font: inherit;
+  font-weight: 700;
+  display: inline-block;
+  padding: var(--esp-2) var(--esp-4);
+  border: 1px solid var(--tinta);
+  border-radius: var(--radio);
+  background: var(--tinta);
+  color: var(--superficie);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover,
+.boton:hover {
+  background: var(--cesped-oscuro);
+  border-color: var(--cesped-oscuro);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.boton-secundario {
+  background: var(--superficie);
+  color: var(--tinta);
+  border-color: var(--linea);
+}
+
+.boton-secundario:hover {
+  background: var(--fondo);
+  border-color: var(--tinta-suave);
+}
+
+/* Formularios */
+label,
+.etiqueta {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta-suave);
+  margin-bottom: var(--esp-1);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--tinta);
+}
+
+.campo {
+  margin-bottom: var(--esp-4);
+}
+
+.campo-error input,
+.campo-error select {
+  border-color: var(--error);
+}
+
+.mensaje-error {
+  color: var(--error);
+  font-size: 14px;
+  margin-top: var(--esp-1);
+}
+
+/* Tablas: se desplazan dentro de su contenedor en el celular */
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+}
+
+th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta-suave);
+  border-bottom: 2px solid var(--tinta);
+  padding: var(--esp-2) var(--esp-3);
+}
+
+td {
+  border-bottom: 1px solid var(--linea);
+  padding: var(--esp-2) var(--esp-3);
+}
+
+/* Número de camiseta */
+.camiseta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--superficie);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* Etiquetas de posición y estado */
+.etiqueta-posicion {
+  display: inline-block;
+  padding: 2px var(--esp-2);
+  border-radius: var(--radio);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.posicion-portero { background: var(--portero-fondo); color: var(--portero-texto); }
+.posicion-defensa,
+.estado-programado { background: var(--defensa-fondo); color: var(--defensa-texto); }
+.posicion-medio,
+.estado-jugado { background: var(--medio-fondo); color: var(--medio-texto); }
+.posicion-delantero { background: var(--delantero-fondo); color: var(--delantero-texto); }
+
+/* Tarjetas */
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  padding: var(--esp-4);
+}
+
+/* Partido como franja */
+.franja-partido {
+  background: var(--superficie);
+  border-left: 6px solid var(--cesped);
+  padding: var(--esp-3) var(--esp-4);
+  margin-bottom: var(--esp-3);
+}
