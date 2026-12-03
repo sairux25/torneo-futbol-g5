@@ -33,3 +33,36 @@
 .barra-superior__sesion {
   margin-left: auto;
 }
+
+.barra-superior__sesion {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.barra-superior__foto {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.barra-superior__nombre {
+  font-weight: 700;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Botón de sesión blanco con texto verde */
+.barra-superior__boton {
+  background: var(--superficie);
+  color: var(--cesped-oscuro);
+  border-color: var(--superficie);
+}
+
+.barra-superior__boton:hover {
+  background: var(--fondo);
+  border-color: var(--fondo);
+  color: var(--cesped-oscuro);
+}

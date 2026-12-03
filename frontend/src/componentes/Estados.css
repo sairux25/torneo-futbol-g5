@@ -1,0 +1,17 @@
+.estado {
+  padding: var(--esp-5) var(--esp-4);
+  text-align: center;
+  color: var(--tinta-suave);
+}
+
+.estado p {
+  margin: 0 0 var(--esp-3);
+}
+
+.estado--error {
+  color: var(--error);
+}
+
+.estado__detalle {
+  font-size: 14px;
+}
