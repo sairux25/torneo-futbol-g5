@@ -1,0 +1,28 @@
+meta {
+  name: Crear con numero repetido (400)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base}}/api/jugadores/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Repetido",
+    "numero": 10,
+    "posicion": "medio",
+    "equipo": {{equipo_id}}
+  }
+}
+
+docs {
+  Correr después de Crear jugador. 400 porque el 10 ya existe en ese equipo.
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Crear contra si mismo (400)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base}}/api/partidos/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "local": {{equipo_id}},
+    "visitante": {{equipo_id}},
+    "fecha": "2026-12-10T15:00:00-05:00",
+    "estadio": "General Santander"
+  }
+}
+
+docs {
+  400 con el error en el campo visitante.
+}

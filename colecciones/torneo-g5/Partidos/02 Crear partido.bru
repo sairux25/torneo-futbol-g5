@@ -1,0 +1,28 @@
+meta {
+  name: Crear partido
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base}}/api/partidos/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "local": {{equipo_id}},
+    "visitante": {{otro_equipo_id}},
+    "fecha": "2026-12-10T15:00:00-05:00",
+    "estadio": "General Santander"
+  }
+}
+
+docs {
+  201. Queda programado y sin goles.
+}

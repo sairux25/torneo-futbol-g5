@@ -1,0 +1,11 @@
+meta {
+  name: Listar con filtros
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base}}/api/partidos/?estado=programado&local={{equipo_id}}&fecha__date__gte=2026-12-01
+  body: none
+  auth: none
+}

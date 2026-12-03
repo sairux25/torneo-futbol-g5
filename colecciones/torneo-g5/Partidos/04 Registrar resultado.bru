@@ -1,0 +1,26 @@
+meta {
+  name: Registrar resultado
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base}}/api/partidos/{{partido_id}}/registrar-resultado/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "goles_local": 2,
+    "goles_visitante": 1
+  }
+}
+
+docs {
+  200 la primera vez si el partido es tuyo.
+}

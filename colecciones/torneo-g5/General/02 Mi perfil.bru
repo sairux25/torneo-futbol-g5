@@ -1,0 +1,19 @@
+meta {
+  name: Mi perfil
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base}}/api/yo/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Con token 200 con id, nombre y correo. Sin token 401.
+}

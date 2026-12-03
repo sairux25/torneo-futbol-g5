@@ -1,0 +1,24 @@
+meta {
+  name: POST sin token (401)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base}}/api/jugadores/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombre": "Evidencia",
+    "numero": 77,
+    "posicion": "medio",
+    "equipo": {{equipo_id}}
+  }
+}
+
+docs {
+  401.
+}

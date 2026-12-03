@@ -1,0 +1,15 @@
+meta {
+  name: Partidos del equipo
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base}}/api/equipos/{{equipo_id}}/partidos/
+  body: none
+  auth: none
+}
+
+docs {
+  Acción de detalle. Partidos donde el equipo es local o visitante.
+}
