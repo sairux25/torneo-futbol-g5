@@ -86,3 +86,24 @@ class PartidoSerializer(serializers.ModelSerializer):
                 {"visitante": ["Un equipo no puede jugar contra sí mismo."]}
             )
         return attrs
+
+
+MENSAJES_GOLES = {
+    "required": "Este campo es obligatorio.",
+    "null": "Este campo no puede ser nulo.",
+    "invalid": "Debe ser un número entero.",
+    "min_value": "Los goles no pueden ser negativos.",
+    "max_value": "Los goles no pueden ser más de 99.",
+}
+
+
+class ResultadoSerializer(serializers.Serializer):
+    """Cuerpo de POST /api/partidos/{id}/registrar-resultado/. Solo valida, no guarda."""
+
+    # max_value evita que un número enorme desborde el campo en Postgres (error 500).
+    goles_local = serializers.IntegerField(
+        min_value=0, max_value=99, error_messages=MENSAJES_GOLES
+    )
+    goles_visitante = serializers.IntegerField(
+        min_value=0, max_value=99, error_messages=MENSAJES_GOLES
+    )
