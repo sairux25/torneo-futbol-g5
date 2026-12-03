@@ -1,0 +1,15 @@
+.login {
+  display: flex;
+  justify-content: center;
+}
+
+.login__tarjeta {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login__tarjeta p {
+  color: var(--tinta-suave);
+  margin: 0 0 var(--esp-4);
+}
