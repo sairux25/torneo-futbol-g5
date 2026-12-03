@@ -1,0 +1,26 @@
+meta {
+  name: Goles negativos (400)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base}}/api/partidos/{{partido_id}}/registrar-resultado/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "goles_local": -1,
+    "goles_visitante": 0
+  }
+}
+
+docs {
+  400 con el error en goles_local. Usar un partido programado.
+}

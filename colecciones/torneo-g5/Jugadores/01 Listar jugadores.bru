@@ -1,0 +1,15 @@
+meta {
+  name: Listar jugadores
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base}}/api/jugadores/
+  body: none
+  auth: none
+}
+
+docs {
+  Paginado con count, next, previous y results.
+}

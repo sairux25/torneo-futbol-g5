@@ -1,0 +1,19 @@
+meta {
+  name: Borrar jugador
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{base}}/api/jugadores/{{jugador_id}}/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  204 si es tuyo, 403 si es de otra persona.
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "torneo-g5",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

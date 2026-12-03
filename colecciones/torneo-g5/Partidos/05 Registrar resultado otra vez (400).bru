@@ -1,0 +1,26 @@
+meta {
+  name: Registrar resultado otra vez (400)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base}}/api/partidos/{{partido_id}}/registrar-resultado/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "goles_local": 3,
+    "goles_visitante": 0
+  }
+}
+
+docs {
+  400 porque el partido ya tiene resultado.
+}

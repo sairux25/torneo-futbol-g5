@@ -1,0 +1,28 @@
+meta {
+  name: Crear jugador
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base}}/api/jugadores/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Juan Pérez",
+    "numero": 10,
+    "posicion": "delantero",
+    "equipo": {{equipo_id}}
+  }
+}
+
+docs {
+  201.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: PATCH con token de otro (403)
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{base}}/api/jugadores/{{jugador_id}}/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token_otro}}
+}
+
+body:json {
+  {
+    "nombre": "Intento ajeno"
+  }
+}
+
+docs {
+  403 porque el jugador no es de esa persona.
+}

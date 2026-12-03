@@ -1,0 +1,25 @@
+meta {
+  name: Editar jugador
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{base}}/api/jugadores/{{jugador_id}}/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Juan Pérez Editado"
+  }
+}
+
+docs {
+  200 si es tuyo, 403 si es de otra persona.
+}

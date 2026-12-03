@@ -1,0 +1,11 @@
+meta {
+  name: Filtrar buscar y ordenar
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base}}/api/jugadores/?equipo={{equipo_id}}&posicion=medio&search=a&ordering=-nombre
+  body: none
+  auth: none
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Crear con numero 150 (400)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base}}/api/jugadores/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Número malo",
+    "numero": 150,
+    "posicion": "medio",
+    "equipo": {{equipo_id}}
+  }
+}
+
+docs {
+  400 con el error en el campo numero.
+}

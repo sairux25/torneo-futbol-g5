@@ -1,0 +1,28 @@
+meta {
+  name: POST con token (201)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base}}/api/jugadores/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Evidencia",
+    "numero": 77,
+    "posicion": "medio",
+    "equipo": {{equipo_id}}
+  }
+}
+
+docs {
+  201. Anotar el id y ponerlo en jugador_id del entorno.
+}
