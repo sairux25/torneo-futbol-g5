@@ -1,0 +1,29 @@
+/* Formulario de crear/editar jugador. Solo variables de :root (ver index.css). */
+.formulario-jugador {
+  max-width: 480px;
+  width: 100%;
+}
+
+/* Errores sin campo (non_field_errors, detail) y sesión vencida: arriba del formulario */
+.formulario-jugador__aviso {
+  border: 1px solid var(--error);
+  border-radius: var(--radio);
+  color: var(--error);
+  padding: var(--esp-3) var(--esp-4);
+  margin-bottom: var(--esp-4);
+}
+
+.formulario-jugador__aviso p {
+  margin: 0 0 var(--esp-1);
+}
+
+.formulario-jugador__aviso p:last-child {
+  margin-bottom: 0;
+}
+
+.formulario-jugador__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+}
