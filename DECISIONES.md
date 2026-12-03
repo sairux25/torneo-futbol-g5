@@ -3,7 +3,7 @@ Equipo: Sara Jaimes Castañeda, Maria Fernanda Becerra Coronel, Juan Camilo Dura
 
 ## 1. Decisiones de seguridad en la autenticación
 - ¿Por qué Google + Firebase y no contraseñas propias?
-  - Porque es más cómodo y seguro solo validar los tokens de Google que guardar las contraseñas de los usuarios en una base de datos y mantenerla segura. Si alguien roba nuestra base de datos, no encuentra contraseñas.
+  - Porque es más cómodo y seguro solo validar los tokens de Google que guardar las contraseñas de los usuarios en una base de datos y mantenerla segura. Si alguien roba nuestra base de datos, no encuentra contraseñas de los usuarios (solo el hash de la del admin).
 - ¿Qué verifica exactamente la API en cada token y por qué no basta con "leerlo"?
   - Verifica la firma con los certificados de Google (que no se modificó), que no esté vencido, que sea para nuestro proyecto de Firebase (torneo-futbol-g5), que lo haya emitido Google, que traiga el uid, que haya entrado con Google y que el usuario esté activo. No basta con leerlo porque el contenido del token es texto en base64: cualquiera puede escribir uno falso con el correo de otra persona.
 - ¿Por qué identificamos al usuario por su uid y no por su correo?
@@ -28,7 +28,7 @@ Equipo: Sara Jaimes Castañeda, Maria Fernanda Becerra Coronel, Juan Camilo Dura
 | CORS_ALLOWED_ORIGINS | No | Render y .env local |
 | VITE_API_URL | No, es la URL pública de la API | Vercel y .env local |
 | DJANGO_SUPERUSER_USERNAME y EMAIL | No | Render |
-| DEBUG | No (en producción va en False) | Render (False por defecto en el código) y .env local |
+| DEBUG | No | No se define en Render; el código la deja en False al detectar Render. En .env local, True |
 
 No se subieron archivos .env al repo: los originales están en el .gitignore. En el repo solo están los .env.example, con los nombres de las variables y sin valores.
 
@@ -46,3 +46,5 @@ No se subieron archivos .env al repo: los originales están en el .gitignore. En
   - Le corregimos el plan: decía que el 401 salía de get_object(), pero sale antes, del permiso general. get_object() es el que da el 404 (no existe) y el 403 (no es el dueño).
 - F12 (formulario):
   - El formulario mandaba posicion: "" y salía `"" no es una elección válida`. Nos pareció poco intuitivo. Ahora no manda campos vacíos y sale "Este campo es requerido."
+- F13 (registrar resultado en la página):
+  - El plan ponía min="0" en los goles; el navegador habría bloqueado el -1 y nunca se vería el mensaje de la API. Lo quitamos (noValidate).
