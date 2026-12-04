@@ -46,7 +46,7 @@ python -m pip install -r requirements.txt
 cp .env.example .env
 ```
 
-En `backend/.env` se llena `DEBUG=True`, `FIREBASE_PROJECT_ID` con el id del proyecto de Firebase y `CORS_ALLOWED_ORIGINS=http://localhost:5173`. `SECRET_KEY` y `DATABASE_URL` se pueden dejar vacías en local, así usa SQLite. Después
+En `backend/.env` se llena `DEBUG=True`, `FIREBASE_PROJECT_ID` con el id del proyecto de Firebase y `CORS_ALLOWED_ORIGINS=http://localhost:5173`. `SECRET_KEY` se puede dejar vacía. La línea `DATABASE_URL=` hay que borrarla o comentarla con `#`, sin ella Django usa SQLite. Si se deja vacía Django no encuentra la base y sale un error de `backends.dummy`, nos pasó. Después
 
 ```bash
 python manage.py migrate
