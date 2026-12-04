@@ -1,88 +1,124 @@
-# Plantilla: API con Django REST Framework
+# Torneo de fútbol · Grupo 5
 
-Proyecto base para la actividad de API desplegada de Programación Web. Trae resuelta la configuración del entorno y del despliegue; la API la construyes tú.
+Proyecto final de Programación Web. Es una app para manejar un torneo de fútbol con equipos, jugadores y partidos. La API está hecha con Django REST Framework y la página con React, y el login es con Google usando Firebase, o sea que la API no guarda contraseñas, solo revisa el token que manda Google.
 
-## Qué trae
+Cualquiera puede ver los equipos, los jugadores y los partidos sin entrar. Para crear algo toca iniciar sesión con Google, y lo que uno crea solo lo puede editar o borrar uno mismo.
 
-- Django 6.1.2 con Django REST Framework, django-filter y drf-spectacular ya instalados y registrados.
-- `backend/config/settings.py` preparado para correr igual en tu Codespace y en Render: lee la clave secreta, el modo de depuración y la base de datos de variables de entorno.
-- Swagger listo en `/api/docs/` y el esquema OpenAPI en `/api/schema/`.
-- Configuración de GitHub Codespaces (`.devcontainer/`), para trabajar desde el navegador.
-- Archivos de despliegue para Render: `render.yaml` en la raíz, y `backend/build.sh` y `backend/.python-version`.
-- `backend/herramientas/verificar.py`, que revisa tu API desplegada contra el contrato de la actividad.
-- Las carpetas `evidencias/` y `colecciones/`, vacías, para tus entregables.
+## URLs públicas
 
-Lo que no trae: tu app, tus modelos, serializadores, vistas ni rutas.
+| Qué | URL |
+|---|---|
+| Página en Vercel | https://torneo-futbol-g5.vercel.app/ |
+| API en Render | https://torneo-futbol-g5-api.onrender.com/api/ |
+| Swagger | https://torneo-futbol-g5-api.onrender.com/api/docs/ |
 
-## 1. Crea tu repositorio
+Render en el plan gratis se duerme después de un rato sin uso, entonces la primera petición puede tardar casi un minuto. La página muestra un aviso de que el servidor está despertando, es normal, se espera y ya.
 
-1. En la página de esta plantilla, haz clic en **Use this template > Create a new repository**.
-2. Créalo en la cuenta de uno de los integrantes, público, con un nombre como `api-grupo-4`.
-3. En **Settings > Collaborators**, agrega a los otros dos integrantes. Cada uno acepta la invitación desde su correo o desde github.com.
+## Integrantes
 
-## 2. Abre tu Codespace
+| Nombre | Código |
+|---|---|
+| Sara Jaimes Castañeda | 1152502 |
+| Maria Fernanda Becerra Coronel | 1152509 |
+| Juan Camilo Durán Bohórquez | 1152532 |
 
-1. En tu repositorio: **Code > Codespaces > Create codespace on main**.
-2. Espera a que termine de instalar. La primera vez tarda unos minutos porque instala los paquetes y corre las migraciones.
-3. En la terminal:
+## Cómo está organizado
+
+| Carpeta | Qué hay |
+|---|---|
+| `backend/` | La API en Django, con la app `torneo` para equipos, jugadores y partidos, y la app `usuarios` para el token de Google y `/api/yo/` |
+| `frontend/` | La página en React con Vite |
+| `colecciones/` | La colección de Bruno con las peticiones de prueba |
+| `evidencias/` | Las capturas de la entrega |
+| `DECISIONES.md` | Por qué hicimos las cosas así, sobre todo la parte de seguridad |
+
+## Cómo correrlo en Windows
+
+Esto lo probamos con Git Bash. Se necesita Python 3.13, Node 20.19 o más y Git. Cada parte tiene su propio `.env` que se saca copiando el `.env.example`, los valores de Firebase se los pide uno al equipo por privado y nunca se suben al repo, el `.gitignore` ya ignora los `.env`.
+
+### Backend
 
 ```bash
 cd backend
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+En `backend/.env` se llena `DEBUG=True`, `FIREBASE_PROJECT_ID` con el id del proyecto de Firebase y `CORS_ALLOWED_ORIGINS=http://localhost:5173`. `SECRET_KEY` y `DATABASE_URL` se pueden dejar vacías en local, así usa SQLite. Después
+
+```bash
+python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver
 ```
 
-4. Aparece un aviso para abrir el puerto 8000. Ábrelo. Prueba `/admin/` y `/api/docs/`. `/api/` responde 404 hasta que agregues tu router.
+La API queda en http://127.0.0.1:8000/api/ y el admin en http://127.0.0.1:8000/admin/.
 
-Cuando termines de trabajar, detén el Codespace en github.com/codespaces. La cuenta gratis trae 120 horas de cómputo al mes, y un Codespace de 2 núcleos gasta 2 por cada hora encendido.
+En algunos Windows el Smart App Control bloquea el `pip.exe` del venv, por eso usamos `python -m pip` en vez de `pip` solo. Si `FIREBASE_PROJECT_ID` queda vacío todas las peticiones con token dan 401, nos pasó, tiene que ser el mismo valor de `VITE_FIREBASE_PROJECT_ID` del frontend.
 
-## 3. Construye tu API
+### Frontend
 
-```bash
-cd backend
-python manage.py startapp nombre_de_tu_app
-```
-
-- Agrega la app en `INSTALLED_APPS` de `backend/config/settings.py`.
-- Crea `backend/nombre_de_tu_app/urls.py` con tu router e inclúyelo en `backend/config/urls.py` con `path("api/", include("nombre_de_tu_app.urls"))`.
-- Completa el diccionario `REST_FRAMEWORK` de `settings.py` con lo que pide el contrato, por ejemplo la paginación.
-- Cambia `TITLE` en `SPECTACULAR_SETTINGS` por el nombre de tu proyecto.
-
-Haz commits pequeños y frecuentes, y que cada integrante haga los suyos.
-
-## 4. Despliega en Render
-
-1. Crea una cuenta en render.com con tu usuario de GitHub.
-2. En el panel: **New > Blueprint**, y elige tu repositorio. Render lee `render.yaml` y crea dos cosas, ambas en plan gratis: la base de datos Postgres y el servicio web.
-3. Te pide tres valores para el usuario administrador: `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL` y `DJANGO_SUPERUSER_PASSWORD`. Escríbelos y guárdalos; con ellos entras a `/admin/`.
-4. Espera a que el despliegue termine. Tu API queda en una URL como `https://api-drf-xxxx.onrender.com/api/`.
-
-Cada `git push` a `main` vuelve a desplegar.
-
-**Si prefieres hacerlo a mano**, sin Blueprint: crea primero una base **Postgres** gratis y luego un **Web Service** con estos datos:
-
-| Campo | Valor |
-|---|---|
-| Root Directory | `backend` |
-| Build Command | `bash build.sh` |
-| Start Command | `python -m gunicorn config.wsgi:application` |
-| `DATABASE_URL` | la *Internal Database URL* de tu base |
-| `SECRET_KEY` | un texto largo y aleatorio |
-| `DJANGO_SUPERUSER_*` | los tres valores del administrador |
-
-## 5. Verifica tu API
-
-Desde tu Codespace:
+En otra terminal, con el backend prendido
 
 ```bash
-python backend/herramientas/verificar.py https://tu-api.onrender.com --repo .
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
 ```
 
-El script lee el esquema de tu propia API, revisa el contrato mínimo y la carpeta de evidencias, y te dice qué falta. Córrelo cuantas veces quieras.
+En `frontend/.env` se pone `VITE_API_URL=http://127.0.0.1:8000` sin `/` al final y los cuatro `VITE_FIREBASE_*` con la configuración web de Firebase. La página queda en http://localhost:5173/. Si se quiere usar la API de Render en vez de la local se cambia `VITE_API_URL` por la URL de Render sin `/api/`.
 
-## Cosas que te pueden pasar
+`npm install` y `npm run dev` se corren dentro de `frontend`, si se corren en la raíz sale un error ENOENT porque ahí no hay `package.json`.
 
-- **La primera petición tarda casi un minuto.** El plan gratis de Render apaga el servicio tras 15 minutos sin uso. Espera a que despierte y vuelve a intentar.
-- **`DisallowedHost` o `Bad Request (400)` al abrir tu URL.** El dominio no está en `ALLOWED_HOSTS`. En Render se agrega solo con `RENDER_EXTERNAL_HOSTNAME`; si usas un dominio propio, agrégalo a mano.
-- **`CSRF verification failed` al usar los formularios de la API navegable en el Codespace.** Abre la API desde la URL del puerto reenviado, la que termina en `app.github.dev`. `settings.py` ya la registra.
-- **La API navegable se ve sin estilos en Render.** Revisa en el log del despliegue que `collectstatic` haya corrido.
-- **La base de datos gratis de Render vence a los 30 días.** Alcanza para la actividad. Después de eso tus datos se pierden.
+## Endpoints
+
+Todas las listas vienen paginadas de a 10 con `count`, `next`, `previous` y `results`.
+
+| Método | Ruta | Qué hace |
+|---|---|---|
+| GET | `/api/` | Raíz con los recursos |
+| GET | `/api/yo/` | Datos del usuario del token, `id`, `nombre` y `correo` |
+| GET | `/api/docs/` | Swagger |
+| GET, POST | `/api/equipos/` | Listar y crear equipos, con `?search=` por nombre o ciudad y `?ordering=nombre` o `ciudad` |
+| GET, PUT, PATCH, DELETE | `/api/equipos/{id}/` | Detalle, editar y borrar un equipo |
+| GET | `/api/equipos/{id}/partidos/` | Partidos donde el equipo juega de local o visitante, por fecha |
+| GET, POST | `/api/jugadores/` | Listar y crear jugadores, con `?equipo=`, `?posicion=`, `?search=` por nombre y `?ordering=numero` o `nombre` |
+| GET, PUT, PATCH, DELETE | `/api/jugadores/{id}/` | Detalle, editar y borrar un jugador |
+| GET, POST | `/api/partidos/` | Listar y crear partidos, con `?estado=`, `?local=`, `?visitante=`, `?fecha__date__gte=`, `?fecha__date__lte=` y `?ordering=fecha` |
+| GET, PUT, PATCH, DELETE | `/api/partidos/{id}/` | Detalle, editar y borrar un partido |
+| POST | `/api/partidos/{id}/registrar-resultado/` | Guarda `goles_local` y `goles_visitante` y pasa el partido a jugado, solo una vez |
+
+Reglas que revisa la API y que dan 400 si se rompen. El número de camiseta va de 1 a 99 y no se repite dentro del mismo equipo, un equipo no puede jugar contra sí mismo, los goles van de 0 a 99, el nombre de un equipo no se repite y un partido que ya tiene resultado no se puede volver a registrar.
+
+## Quién puede hacer qué
+
+El token va en el encabezado `Authorization: Bearer <token>` y lo pone solo la página después del login con Google. `creado_por` lo saca la API del token, lo que mande el cliente en ese campo se ignora.
+
+| Acción | Sin token | Con token, registro propio | Con token, registro de otro |
+|---|---|---|---|
+| Ver listas y detalles | 200 | 200 | 200 |
+| Crear equipo, jugador o partido | 401 | 201 | 201 |
+| Editar con PUT o PATCH | 401 | 200 | 403 |
+| Borrar | 401 | 204 | 403 |
+| Registrar resultado de un partido | 401 | 200 | 403 |
+| Ver `/api/yo/` | 401 | 200 | no aplica |
+
+Si el token es inválido o ya venció da 401 aunque sea un GET. En la página los botones de editar y borrar solo salen en lo que uno creó, pero eso es solo para que se vea bien, el que de verdad bloquea es la API.
+
+## Colección de Bruno
+
+La colección está en `colecciones/torneo-g5` y el paso a paso completo está en [colecciones/README.md](colecciones/README.md). En corto
+
+1. En Bruno se le da a Open Collection y se elige la carpeta `colecciones/torneo-g5`.
+2. Se elige el entorno `produccion`, que ya trae la URL de Render y unos ids de prueba.
+3. Se entra a la página con Google, en F12 pestaña Red se busca la petición a `yo` y se copia lo que va después de `Bearer`. Eso se pega en la variable `token`, y para `token_otro` lo mismo con otra cuenta de Google.
+4. La carpeta Evidencias tiene el orden para probar el 401, el 201 y el 403.
+
+`token` y `token_otro` son variables secretas de Bruno, se quedan en el computador y no en los `.bru`, así que no se suben. El token dura una hora, cuando empiece a dar 401 se saca otro.
+
+## Seguridad
+
+No hay secretos en el repo. `SECRET_KEY`, `DATABASE_URL` y la contraseña del admin viven solo en Render, la configuración de Firebase está en Vercel y en los `.env` locales, y los tokens solo en Bruno. La tabla completa de qué es secreto y dónde está, y por qué CORS no reemplaza los permisos, está en [DECISIONES.md](DECISIONES.md).
